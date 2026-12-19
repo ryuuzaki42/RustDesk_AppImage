@@ -43,7 +43,7 @@ jobs:
 
         sudo apt install rpm2cpio cpio
 
-        wget https://github.com/rustdesk/rustdesk/releases/download/v$version/rustdesk-v$version-0.x86_64.rpm
+        wget https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-0.x86_64.rpm
 
         rpm2cpio rustdesk-v$version-0.x86_64.rpm | cpio -idmv
         rm rustdesk-v$version-0.x86_64.rpm
