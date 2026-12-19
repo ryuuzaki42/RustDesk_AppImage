@@ -18,14 +18,14 @@ jobs:
     - name: Install fuse libfuse2
       run: sudo apt install fuse libfuse2
 
-    - name: Make Syncthing AppDir
+    - name: Make RustDesk AppDir
       run: |
         set -x
-        version=$(grep -o "Syncthing:.*" README.md | cut -d ' ' -f2)
-        echo "Syncthing version: $version"
+        version=$(grep -o "RustDesk:.*" README.md | cut -d ' ' -f2)
+        echo "RustDesk version: $version"
 
-        mkdir syncthing.AppDir/
-        cd syncthing.AppDir/
+        mkdir rustdesk.AppDir/
+        cd rustdesk.AppDir/
 
         echo '#!/bin/bash
         HERE="$(dirname "$(readlink -f "${0}")")"
@@ -38,12 +38,16 @@ jobs:
         echo' > AppRun
         chmod +x AppRun
 
-        mkdir usr/
-        cd usr/
+        #mkdir usr/
+        #cd usr/
 
-        wget https://github.com/syncthing/syncthing/releases/download/v$version/syncthing-linux-amd64-v$version.tar.gz
-        tar -xvf syncthing-linux-amd64-v$version.tar.gz
-        rm syncthing-linux-amd64-v$version.tar.gz
+        sudo apt install rpm2cpio cpio
+
+        wget https://github.com/rustdesk/rustdesk/releases/download/v$version/rustdesk-v$version-0.x86_64.rpm
+
+        rpm2cpio rustdesk-v$version-0.x86_64.rpm | cpio -idmv
+        rm rustdesk-v$version-0.x86_64.rpm
+        pwd; ls -lah
 
         cp syncthing-linux-amd64-v$version/etc/linux-desktop/syncthing-ui.desktop ../syncthing.desktop
         sed -i "s/Name=.*/Name=Syncthing/" ../syncthing.desktop
@@ -55,7 +59,7 @@ jobs:
 
         #wget https://github.com/syncthing/syncthing/blob/main/assets/logo-128.png -O syncthing.AppDir/syncthing.png
         wget https://github.com/syncthing/syncthing/blob/main/assets/logo-only.svg -O syncthing.AppDir/syncthing.svg
-        cp README.md syncthing.AppDir/
+        cp README.md RustDesk.AppDir/
 
     - name: Get appimagetool
       run: |
@@ -70,13 +74,13 @@ jobs:
     - name: Make AppImage
       run: |
         set -x
-        version=$(grep -o "Syncthing:.*" README.md | cut -d ' ' -f2)
-        echo "Syncthing version: $version"
+        version=$(grep -o "RustDesk:.*" README.md | cut -d ' ' -f2)
+        echo "RustDesk version: $version"
         tag_Version=1
 
-        ARCH=x86_64 VERSION="${version}-${tag_Version}_JB" ./appimagetool-x86_64.AppImage syncthing.AppDir
+        ARCH=x86_64 VERSION="${version}-${tag_Version}_JB" ./appimagetool-x86_64.AppImage RustDesk.AppDir
 
-        fileName=$(ls Syncthing*.AppImage)
+        fileName=$(ls RustDesk*.AppImage)
         echo "fileName: $fileName"
         md5sum "$fileName" > "${fileName}.md5"
         pwd; ls -lah
@@ -85,8 +89,8 @@ jobs:
       env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       with:
-          file: "Syncthing*.AppImage; Syncthing*.zsync ; Syncthing*.md5"
+          file: "RustDesk*.AppImage; RustDesk*.zsync ; RustDesk*.md5"
           #overwrite: true
           verbose: true
           draft: false
-          default_release_name: "Syncthing V in AppImage"
+          default_release_name: "RustDesk V in AppImage"
