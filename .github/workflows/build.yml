@@ -1,0 +1,92 @@
+name: Create new release
+
+on:
+  push:
+    branches:
+      - "**"
+    tags:
+      - "!**"
+
+jobs:
+  build:
+    name: Build
+    #runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
+
+    steps:
+    - uses: actions/checkout@v6
+    - name: Install fuse libfuse2
+      run: sudo apt install fuse libfuse2
+
+    - name: Make Syncthing AppDir
+      run: |
+        set -x
+        version=$(grep -o "Syncthing:.*" README.md | cut -d ' ' -f2)
+        echo "Syncthing version: $version"
+
+        mkdir syncthing.AppDir/
+        cd syncthing.AppDir/
+
+        echo '#!/bin/bash
+        HERE="$(dirname "$(readlink -f "${0}")")"
+
+        all_Parameters=$@
+        cd /"$HERE"/usr/bin/
+
+        echo -e "\nRunning: ./syncthing $all_Parameters\n"
+        ./syncthing $all_Parameters
+        echo' > AppRun
+        chmod +x AppRun
+
+        mkdir usr/
+        cd usr/
+
+        wget https://github.com/syncthing/syncthing/releases/download/v$version/syncthing-linux-amd64-v$version.tar.gz
+        tar -xvf syncthing-linux-amd64-v$version.tar.gz
+        rm syncthing-linux-amd64-v$version.tar.gz
+
+        cp syncthing-linux-amd64-v$version/etc/linux-desktop/syncthing-ui.desktop ../syncthing.desktop
+        sed -i "s/Name=.*/Name=Syncthing/" ../syncthing.desktop
+
+        mv syncthing-linux-amd64-v$version/ bin/
+
+        pwd; ls -lah
+        cd ../../
+
+        #wget https://github.com/syncthing/syncthing/blob/main/assets/logo-128.png -O syncthing.AppDir/syncthing.png
+        wget https://github.com/syncthing/syncthing/blob/main/assets/logo-only.svg -O syncthing.AppDir/syncthing.svg
+        cp README.md syncthing.AppDir/
+
+    - name: Get appimagetool
+      run: |
+        set -x
+        #wget -q https://github.com/AppImage/AppImageKit/releases/download/continuous/appimagetool-x86_64.AppImage
+        version_go_appimage=$(wget -q -O - https://api.github.com/repos/probonopd/go-appimage/releases | grep "\"name.*appimagetool-.*-x86_64.AppImage\"" | head -n 1 | cut -d '-' -f2)
+        echo "version_go_appimage: $version_go_appimage"
+
+        wget -q "https://github.com/probonopd/go-appimage/releases/download/continuous/appimagetool-$version_go_appimage-x86_64.AppImage" -O appimagetool-x86_64.AppImage
+        chmod +x appimagetool-x86_64.AppImage
+
+    - name: Make AppImage
+      run: |
+        set -x
+        version=$(grep -o "Syncthing:.*" README.md | cut -d ' ' -f2)
+        echo "Syncthing version: $version"
+        tag_Version=1
+
+        ARCH=x86_64 VERSION="${version}-${tag_Version}_JB" ./appimagetool-x86_64.AppImage syncthing.AppDir
+
+        fileName=$(ls Syncthing*.AppImage)
+        echo "fileName: $fileName"
+        md5sum "$fileName" > "${fileName}.md5"
+        pwd; ls -lah
+
+    - uses: xresloader/upload-to-github-release@v1
+      env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      with:
+          file: "Syncthing*.AppImage; Syncthing*.zsync ; Syncthing*.md5"
+          #overwrite: true
+          verbose: true
+          draft: false
+          default_release_name: "Syncthing V in AppImage"
