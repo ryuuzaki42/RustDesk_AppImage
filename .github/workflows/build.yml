@@ -45,9 +45,12 @@ jobs:
 
         wget https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-0.x86_64.rpm
 
-        rpm2cpio rustdesk-v$version-0.x86_64.rpm | cpio -idmv
-        rm rustdesk-v$version-0.x86_64.rpm
+        rpm2cpio rustdesk-$version-0.x86_64.rpm | cpio -idmv
+        rm rustdesk-$version-0.x86_64.rpm
         pwd; ls -lah
+
+        cp usr/share/rustdesk/files/rustdesk.desktop .
+        cp usr/share/icons/hicolor/scalable/apps/rustdesk.svg .
 
         cp syncthing-linux-amd64-v$version/etc/linux-desktop/syncthing-ui.desktop ../syncthing.desktop
         sed -i "s/Name=.*/Name=Syncthing/" ../syncthing.desktop
