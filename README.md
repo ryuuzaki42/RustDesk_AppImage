@@ -1,12 +1,12 @@
 
-# Syncthing_AppImage
+# RustDesk_AppImage
 
-Syncthing is a continuous file synchronization program. It synchronizes files between two or more computers
+RustDesk is a open source remote control
 
-https://syncthing.net/
+https://rustdesk.com/
 
-## Repository: https://github.com/ryuuzaki42/Syncthing_AppImage
-    Syncthing: 2.2.0
+## Repository: https://github.com/ryuuzaki42/RustDesk_AppImage
+    RustDesk: 1.5.0
 
 ## Usage
 ```
@@ -23,4 +23,4 @@ https://syncthing.net/
     ./Syncthing-*_JB-x86_64.AppImage -h
 ```
 ---
-https://github.com/syncthing/syncthing/releases/latest
+https://github.com/rustdesk/rustdesk/releases/latest
