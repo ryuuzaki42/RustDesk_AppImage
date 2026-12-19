@@ -31,37 +31,26 @@ jobs:
         HERE="$(dirname "$(readlink -f "${0}")")"
 
         all_Parameters=$@
-        cd /"$HERE"/usr/bin/
+        cd /"$HERE"/usr/share/rustdesk/
 
-        echo -e "\nRunning: ./syncthing $all_Parameters\n"
-        ./syncthing $all_Parameters
+        echo -e "\nRunning: ./rustdesk $all_Parameters\n"
+        ./rustdesk $all_Parameters
         echo' > AppRun
         chmod +x AppRun
-
-        #mkdir usr/
-        #cd usr/
 
         sudo apt install rpm2cpio cpio
 
         wget https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-0.x86_64.rpm
-
         rpm2cpio rustdesk-$version-0.x86_64.rpm | cpio -idmv
         rm rustdesk-$version-0.x86_64.rpm
         pwd; ls -lah
 
         cp usr/share/rustdesk/files/rustdesk.desktop .
         cp usr/share/icons/hicolor/scalable/apps/rustdesk.svg .
-
-        cp syncthing-linux-amd64-v$version/etc/linux-desktop/syncthing-ui.desktop ../syncthing.desktop
-        sed -i "s/Name=.*/Name=Syncthing/" ../syncthing.desktop
-
-        mv syncthing-linux-amd64-v$version/ bin/
+        #sed -i "s/Name=.*/Name=Syncthing/" ../syncthing.desktop
 
         pwd; ls -lah
-        cd ../../
-
-        #wget https://github.com/syncthing/syncthing/blob/main/assets/logo-128.png -O syncthing.AppDir/syncthing.png
-        wget https://github.com/syncthing/syncthing/blob/main/assets/logo-only.svg -O syncthing.AppDir/syncthing.svg
+        cd ../
         cp README.md RustDesk.AppDir/
 
     - name: Get appimagetool
