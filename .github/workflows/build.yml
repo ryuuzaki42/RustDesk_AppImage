@@ -24,8 +24,8 @@ jobs:
         version=$(grep -o "RustDesk:.*" README.md | cut -d ' ' -f2)
         echo "RustDesk version: $version"
 
-        mkdir rustdesk.AppDir/
-        cd rustdesk.AppDir/
+        mkdir RustDesk.AppDir/
+        cd RustDesk.AppDir/
 
         echo '#!/bin/bash
         HERE="$(dirname "$(readlink -f "${0}")")"
