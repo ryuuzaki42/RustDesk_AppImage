@@ -24,19 +24,19 @@ jobs:
         version=$(grep -o "RustDesk:.*" README.md | cut -d ' ' -f2)
         echo "RustDesk version: $version"
 
-        mkdir RustDesk.AppDir/
-        cd RustDesk.AppDir/
+        #mkdir RustDesk.AppDir/
+        #cd RustDesk.AppDir/
 
-        echo '#!/bin/bash
-        HERE="$(dirname "$(readlink -f "${0}")")"
+        #echo '#!/bin/bash
+        #HERE="$(dirname "$(readlink -f "${0}")")"
 
-        all_Parameters=$@
-        cd /"$HERE"/usr/share/rustdesk/
+        #all_Parameters=$@
+        #cd /"$HERE"/usr/share/rustdesk/
 
-        echo -e "\nRunning: ./rustdesk $all_Parameters\n"
-        ./rustdesk $all_Parameters
-        echo' > AppRun
-        chmod +x AppRun
+        #echo -e "\nRunning: ./rustdesk $all_Parameters\n"
+        #./rustdesk $all_Parameters
+        #echo' > AppRun
+        #chmod +x AppRun
 
         wget -q https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-x86_64.AppImage
         chmod +x rustdesk-$version-x86_64.AppImage
@@ -67,7 +67,7 @@ jobs:
         version=$(grep -o "RustDesk:.*" README.md | cut -d ' ' -f2)
         echo "RustDesk version: $version - Tag: $tag"
 
-        ARCH=x86_64 VERSION="${version}-${tag}_JB" ./appimagetool-x86_64.AppImage RustDesk.AppDir
+        ARCH=x86_64 VERSION="${version}-${tag}_JB" ./appimagetool-x86_64.AppImage squashfs-root/
 
         fileName=$(ls RustDesk*.AppImage)
         echo "fileName: $fileName"
