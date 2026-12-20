@@ -38,6 +38,9 @@ jobs:
         sed -i 's/Name=rustdesk/Name=RustDesk/' rustdesk.desktop
         cat rustdesk.desktop
 
+        cd usr/lib/x86_64-linux-gnu/
+        rm libdrm.so.2*
+
     - name: Get appimagetool
       run: |
         set -x
