@@ -34,6 +34,10 @@ jobs:
         chmod 0755 squashfs-root/ # Wrong permissions on AppDir, please set it to 0755 and try again
         cp README.md squashfs-root/
 
+        cd squashfs-root/
+        sed -i 's/Name=rustdesk/Name=RustDesk/' rustdesk.desktop
+        cat rustdesk.desktop
+
     - name: Get appimagetool
       run: |
         set -x
