@@ -6,7 +6,7 @@ An open-source remote desktop application designed for self-hosting, as an alter
 https://rustdesk.com/
 
 ## Repository: https://github.com/ryuuzaki42/RustDesk_AppImage
-    RustDesk: 1.5.3
+    RustDesk: 1.5.4
 
 ### Why a new version, if the official repository already provides an AppImage?
 - The official AppImage does not display the graphical interface on Slackware, so made this version using the official AppImage
