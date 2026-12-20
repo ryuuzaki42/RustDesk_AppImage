@@ -18,9 +18,6 @@ jobs:
     - name: Install fuse libfuse2
       run: sudo apt install fuse libfuse2
 
-    - name: Install fuse rpm2cpio and cpio
-      run: sudo apt install rpm2cpio cpio
-
     - name: Make RustDesk AppDir
       run: |
         set -x
@@ -41,12 +38,13 @@ jobs:
         echo' > AppRun
         chmod +x AppRun
 
-        wget https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-0.x86_64.rpm
-        rpm2cpio rustdesk-$version-0.x86_64.rpm | cpio -idmv
-        rm rustdesk-$version-0.x86_64.rpm
+        wget -q https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-x86_64.AppImage
+        chmod +x rustdesk-$version-x86_64.AppImage
+        ./rustdesk-$version-x86_64.AppImage --appimage-extract
+        rm rustdesk-$version-x86_64.AppImage
 
-        cp usr/share/rustdesk/files/rustdesk.desktop .
-        cp usr/share/icons/hicolor/scalable/apps/rustdesk.svg .
+        #cp usr/share/rustdesk/files/rustdesk.desktop .
+        #cp usr/share/icons/hicolor/scalable/apps/rustdesk.svg .
         pwd; ls -lah
 
         cd ../
