@@ -47,8 +47,8 @@ jobs:
         #cp usr/share/icons/hicolor/scalable/apps/rustdesk.svg .
         pwd; ls -lah
 
-        cd ../
-        cp README.md RustDesk.AppDir/
+        #cd ../
+        cp README.md squashfs-root/
 
     - name: Get appimagetool
       run: |
