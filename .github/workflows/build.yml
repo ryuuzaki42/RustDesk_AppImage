@@ -43,6 +43,8 @@ jobs:
         ./rustdesk-$version-x86_64.AppImage --appimage-extract
         rm rustdesk-$version-x86_64.AppImage
 
+        chmod 0755 squashfs-root/
+
         #cp usr/share/rustdesk/files/rustdesk.desktop .
         #cp usr/share/icons/hicolor/scalable/apps/rustdesk.svg .
         pwd; ls -lah
