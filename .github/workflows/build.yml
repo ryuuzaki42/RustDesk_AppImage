@@ -24,9 +24,6 @@ jobs:
         version=$(grep -o "RustDesk:.*" README.md | cut -d ' ' -f2)
         echo "RustDesk version: $version"
 
-        #mkdir RustDesk.AppDir/
-        #cd RustDesk.AppDir/
-
         #echo '#!/bin/bash
         #HERE="$(dirname "$(readlink -f "${0}")")"
 
@@ -40,13 +37,11 @@ jobs:
 
         wget -q https://github.com/rustdesk/rustdesk/releases/download/$version/rustdesk-$version-x86_64.AppImage
         chmod +x rustdesk-$version-x86_64.AppImage
+
         ./rustdesk-$version-x86_64.AppImage --appimage-extract
         rm rustdesk-$version-x86_64.AppImage
 
         chmod 0755 squashfs-root/
-
-        #cp usr/share/rustdesk/files/rustdesk.desktop .
-        #cp usr/share/icons/hicolor/scalable/apps/rustdesk.svg .
         pwd; ls -lah
 
         #cd ../
@@ -70,6 +65,7 @@ jobs:
         echo "RustDesk version: $version - Tag: $tag"
 
         ARCH=x86_64 VERSION="${version}-${tag}_JB" ./appimagetool-x86_64.AppImage squashfs-root/
+        pwd; ls -lah
 
         fileName=$(ls RustDesk*.AppImage)
         echo "fileName: $fileName"
